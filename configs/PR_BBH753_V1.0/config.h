@@ -69,8 +69,6 @@
 #define MSP_DISPLAYPORT_UART SERIAL_PORT_USART7
 // 蓝牙模块 UART8 默认开 MSP（115200），全片擦除后也能直接连
 #define MSP_UART             SERIAL_PORT_UART8
-// SpeedyBee App 只兼容 4.2.0 - 25.12.* 固件：蓝牙口回报 2025.12.1 / API 1.47（仅 2026 固件生效），USB 显示真实 2026.6.2
-#define MSP_LEGACY_API_UART  SERIAL_PORT_UART8
 
 // 蜂鸣器 PB0。NPN（Q2 射极接地），高电平鸣，所以不再反相。
 // 无源蜂鸣器用 PWM，2500Hz。定时器必须是 TIM3_CH3（PB0 序号 2），不能占 TIM1。
@@ -83,7 +81,11 @@
 #define MOTOR3_PIN           PE9
 #define MOTOR4_PIN           PE11
 
-// 原理图上没有灯带数据脚。PD12 的网络名是 PINIO1，接到蓝牙模块 PA15。
+// 改板后灯带数据脚是 PD13（WS2812_LED_MCU，TIM4_CH2）。
+// 只在 CLI 开 feature LED_STRIP 不够：WS2812 还要这个脚进定时器表并分配 DMA，否则 timerAllocate 失败、灯不亮。
+#define USE_LED_STRIP
+#define LED_STRIP_PIN        PD13
+// PD12 的网络名是 PINIO1，接到蓝牙模块 PA15。
 #define PINIO1_PIN           PD12
 #define PINIO1_BOX           40
 // 视频切换，原理图网络 CAM_SWITCH。BT_EN(PC5) 只有 MCU 脚，模块上没接，不定义。
@@ -166,6 +168,8 @@
 // 电机：PE13/PE14/PE9/PE11 都只有 TIM1，序号 1。DMA 0–3。
 // 蜂鸣器：PB0 序号 2 = TIM3_CH3，无 DMA。
 // CLKIN：PA5 序号 1 = TIM2_CH1；PA6 序号 2 = TIM13_CH1。不要用 TIM8。
+// 灯带：PD13 在 timer_stm32h7xx.c 里只出现一次，序号 1 = TIM4_CH2。
+// DMA 0–3 给电机，8/9 给 ADC，10 给 TIM1 更新；灯带用 DMA1 Stream4（序号 4）。
 #define TIMER_PIN_MAPPING \
     TIMER_PIN_MAP( 0, PE13, 1,  0) \
     TIMER_PIN_MAP( 1, PE14, 1,  1) \
@@ -173,7 +177,8 @@
     TIMER_PIN_MAP( 3, PE11, 1,  3) \
     TIMER_PIN_MAP( 4, PB0,  2, -1) \
     TIMER_PIN_MAP( 5, PA5,  1, -1) \
-    TIMER_PIN_MAP( 6, PA6,  2, -1)
+    TIMER_PIN_MAP( 6, PA6,  2, -1) \
+    TIMER_PIN_MAP( 7, PD13, 1,  4)
 
 #define ADC1_DMA_OPT         8
 #define ADC3_DMA_OPT         9
