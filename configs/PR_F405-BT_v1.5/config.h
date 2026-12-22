@@ -34,11 +34,14 @@
 #define USE_GYRO_SPI_ICM42688P
 #define USE_GYRO_SPI_LSM6DSV16X
 #define USE_ACCGYRO_LSM6DSV16X
+// LSM6DSK320X：低量程通道 ±16g / ±2000dps，不启用 ±320g 高G通道
+#define USE_ACCGYRO_LSM6DSK320X
 #define USE_ACCGYRO_SCS3304
 #define USE_ACCGYRO_SCS3302
 
 #define USE_ACCGYRO_IIM42652
 #define USE_ACCGYRO_ICM40608
+#define USE_ACCGYRO_ICM42607
 
 #define USE_FLASH
 #define USE_FLASH_PY25Q128HA
@@ -120,11 +123,11 @@
 #define DSHOT_BITBANGED_TIMER_DEFAULT DSHOT_BITBANGED_TIMER_TIM1
 
 // ============================================================================
-// Timer Pin Mapping（只需配置非电机引脚）
+// Timer Pin Mapping
 // ============================================================================
-// Bitbang 模式下，电机引脚由 bitbang 驱动（使用 TIM1_UP DMA），
-// 不需要在 TIMER_PIN_MAPPING 中配置。
-// 只需配置：RX_PPM, LED_STRIP, SERVO
+// Bitbang 模式下，电机引脚由 bitbang 驱动，不使用各自的 DMA。
+// 2026.6.2 的 STM32 DShot 初始化仍要求各电机引脚有定时器映射。
+// 非电机引脚：RX_PPM, LED_STRIP, SERVO
 //
 // PA3 (RX_PPM):    occ2=TIM5_CH4 (有DMA)
 // PA7 (LED_STRIP): occ2=TIM3_CH2 (有DMA)
@@ -135,6 +138,14 @@
     TIMER_PIN_MAP( 1, PA7,  2, 0) \
     TIMER_PIN_MAP( 2, PA6,  2, -1) \
     TIMER_PIN_MAP( 3, PB1,  3, -1) \
+    TIMER_PIN_MAP( 4, PC8,  1, -1) \
+    TIMER_PIN_MAP( 5, PC9,  1, -1) \
+    TIMER_PIN_MAP( 6, PA9,  1, -1) \
+    TIMER_PIN_MAP( 7, PA10, 1, -1) \
+    TIMER_PIN_MAP( 8, PB14, 3, -1) \
+    TIMER_PIN_MAP( 9, PB15, 3, -1) \
+    TIMER_PIN_MAP(10, PA8,  1, -1) \
+    TIMER_PIN_MAP(11, PB0,  3, -1) \
 
 #define ADC1_DMA_OPT 0
 

@@ -23,7 +23,7 @@
 
 // FC-30-BT V1.8：STM32F722 焊盘 U11；与 F405 v1.8 共用网表 Netlist_FC-30-BT_V1.8。
 // SERVO2 网络同时连接 U11.27(PB1) 和 U11.28(PB2)，F722 使用 PB2(TIM2_CH3)；PB1 留作高阻输入。
-#define FC_TARGET_MCU     STM32F7X2
+#define FC_TARGET_MCU     STM32F722
 
 #define BOARD_NAME PR_F722_BT_V18
 #define MANUFACTURER_ID ABCD
@@ -118,6 +118,14 @@
     TIMER_PIN_MAP( 1, PA7,  2, 0) \
     TIMER_PIN_MAP( 2, PA6,  2, -1) \
     TIMER_PIN_MAP( 3, PB10, 1, -1) \
+    TIMER_PIN_MAP( 4, PC8,  1, -1) \
+    TIMER_PIN_MAP( 5, PC9,  1, -1) \
+    TIMER_PIN_MAP( 6, PA9,  1, -1) \
+    TIMER_PIN_MAP( 7, PA10, 1, -1) \
+    TIMER_PIN_MAP( 8, PB14, 3, -1) \
+    TIMER_PIN_MAP( 9, PB15, 3, -1) \
+    TIMER_PIN_MAP(10, PA8,  1, -1) \
+    TIMER_PIN_MAP(11, PB1,  2, -1) \
 
 #define ADC1_DMA_OPT 0
 

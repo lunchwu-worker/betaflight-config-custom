@@ -121,11 +121,20 @@
 #define DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_ON
 #define DSHOT_BITBANGED_TIMER_DEFAULT DSHOT_BITBANGED_TIMER_TIM1
 
+// 2026.6.2 的 STM32 DShot bitbang 初始化要求每个电机引脚都有定时器映射（不分配 DMA）。
 #define TIMER_PIN_MAPPING \
     TIMER_PIN_MAP(0, PA3, 2, -1) \
     TIMER_PIN_MAP(1, PA7, 2,  0) \
     TIMER_PIN_MAP(2, PA6, 2, -1) \
-    TIMER_PIN_MAP(3, PB1, 3, -1)
+    TIMER_PIN_MAP(3, PB1, 3, -1) \
+    TIMER_PIN_MAP(4, PC8,  1, -1) \
+    TIMER_PIN_MAP(5, PC9,  1, -1) \
+    TIMER_PIN_MAP(6, PA9,  1, -1) \
+    TIMER_PIN_MAP(7, PA10, 1, -1) \
+    TIMER_PIN_MAP(8, PB14, 2, -1) \
+    TIMER_PIN_MAP(9, PB15, 2, -1) \
+    TIMER_PIN_MAP(10, PA8, 1, -1) \
+    TIMER_PIN_MAP(11, PB0, 3, -1)
 
 // H743：参考 PR_RATEH743 / H743-BT 的 ADC DMA 分配（DMAMUX）
 #define ADC1_DMA_OPT      8
